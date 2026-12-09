@@ -2,7 +2,7 @@
   "name": "gerador-de-prova-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "API para gerar provas em PDF a partir de arquivos .pr",
+  "description": "API do Prova++: Montador de provas(ineitor)",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

@@ -9,12 +9,22 @@ const adminRouter = require("./routes/admin");
 fs.mkdirSync(config.workDir, { recursive: true });
 
 const app = express();
+app.set("trust proxy", 1);
 
-if (config.corsOrigin) {
+const corsOrigins = String(config.corsOrigin || "")
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean);
+
+if (corsOrigins.length) {
   app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", config.corsOrigin);
-    res.header("Access-Control-Allow-Headers", "Content-Type, X-API-Key, Authorization");
-    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    const origin = req.headers.origin;
+    if (origin && corsOrigins.includes(origin)) {
+      res.header("Access-Control-Allow-Origin", origin);
+      res.header("Vary", "Origin");
+      res.header("Access-Control-Allow-Headers", "Content-Type, X-API-Key, Authorization");
+      res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    }
     if (req.method === "OPTIONS") {
       return res.sendStatus(204);
     }
@@ -28,6 +38,7 @@ app.use(
     secret: config.sessionSecret,
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     maxAge: 12 * 60 * 60 * 1000
   })
 );
@@ -46,5 +57,5 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(config.port, () => {
-  process.stdout.write(`gerador-de-prova-backend em http://localhost:${config.port}\n`);
+  process.stdout.write(`prova-api em http://localhost:${config.port}\n`);
 });

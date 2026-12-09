@@ -1,6 +1,6 @@
 node_modules
-data/work
-.env
 .git
+.env
+data/work
 *.log
 npm-debug.log*

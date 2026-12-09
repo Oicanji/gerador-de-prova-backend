@@ -18,6 +18,6 @@ services:
       - key: MAX_QUANTIDADE
         value: "30"
       - key: CORS_ORIGIN
-        value: https://oicanji.github.io
+        value: https://prova.oicanji.com,https://oicanji.github.io
       - key: STATIC_API_KEY
         sync: false
